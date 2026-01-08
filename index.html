@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Problems of Love Part 2 - 2026</title>
+    <style>
+        :root {
+            --primary-color: #ff3366;
+            --secondary-color: #33ccff;
+            --text-color: #333;
+            --bg-color: #f9f9f9;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .questions-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .questions-table th, .questions-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .questions-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .questions-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .questions-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question-text:hover {
+            color: var(--primary-color);
+            transform: scale(1.02);
+        }
+        
+        .question-text.glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--secondary-color), 0 0 20px var(--secondary-color);
+            }
+            to {
+                text-shadow: 0 0 10px #fff, 0 0 15px var(--primary-color), 0 0 20px var(--primary-color), 0 0 25px var(--primary-color);
+            }
+        }
+        
+        .options {
+            margin-top: 10px;
+        }
+        
+        .option {
+            margin: 5px 0;
+            padding: 8px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background-color: rgba(255, 51, 102, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .image-container:hover img {
+            filter: hue-rotate(90deg) saturate(150%);
+            transform: scale(1.05);
+        }
+        
+        .controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ccc;
+        }
+        
+        .voice-indicator.active {
+            background-color: #4CAF50;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(76, 175, 80, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+            }
+        }
+        
+        .red-flag {
+            color: #ff0000;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Math Problems of Love Part 2</h1>
+            <div class="year-badge">2026</div>
+        </header>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/love2026/1200/200.jpg" alt="Love Problems 2026">
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="maleVoiceBtn">Lalaki Boses</button>
+            <button class="btn" id="femaleVoiceBtn">Babae Boses</button>
+            <button class="btn" id="stopVoiceBtn">Itigil ang Boses</button>
+            <span class="voice-indicator" id="voiceIndicator"></span>
+        </div>
+        
+        <table class="questions-table">
+            <thead>
+                <tr>
+                    <th>Bilang</th>
+                    <th>Tanong</th>
+                    <th>Mga Pagpipilian</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td class="question-text" data-text="Kapag ang mga exes ko nangalahati at kinasal sa mga ka-third parties. ~ red flag">
+                        Kapag ang mga exes ko nangalahati at kinasal sa mga ka-third parties. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Nangalunya silang lahat umayaw at ginawa nila tayong tanga.</div>
+                        <div class="option">b. Mangangabit na tayo sa isla para hindi na tayo gagawing tanga.</div>
+                        <div class="option">b. Matuto mangalahati at mangalunya para kapag closed relationship sila. Tanga sila hindi ko na sila mahal. Mahal ko ang mga kabit ko.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="question-text" data-text="Kung babalik si ex kahit may iba na sya tapos may rebuttal hindi mo alam ang sagot. ~ red flag">
+                        Kung babalik si ex kahit may iba na sya tapos may rebuttal hindi mo alam ang sagot. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Ayusin nya buhay nya delikado kasi may sabit at may lamat na.</div>
+                        <div class="option">b. Wag ko na ayusin hayaan ko nalang siya na gawin nyakong tanga may iba pa naman diyan e.</div>
+                        <div class="option">b. Wag na balikan ang nakaraan. Kapag siya ay nakipagbreak. Tanggapin nya ang katangahan at damihin natin mga jowa natin.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="question-text" data-text="Kung si ex na nagmove on at nang-iwan pero mahal ka pa ng ex mo kahit may third party na sya ano gagawin mo. ~ red flag">
+                        Kung si ex na nagmove on at nang-iwan pero mahal ka pa ng ex mo kahit may third party na sya ano gagawin mo. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Payag balikan kahit may iba na sya.</div>
+                        <div class="option">b. Wag balikan kasi past is past.</div>
+                        <div class="option">b. Tanggapin na tapos na ang katotohanan kung mag-away sila ng ex ko na may third party. Sya magselos. Saktan natin puso nya marami na mga jowas ko.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td class="question-text" data-text="Kung papayagan ka para makipagdate ano gusto mo online close relationship, F2F, or online open relationship. ~ red flag">
+                        Kung papayagan ka para makipagdate ano gusto mo online close relationship, F2F, or online open relationship. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Reject online close relationship pati F2F kasi kapag nambabae tayo kasi utak bisto 1 is to 1 lang pwede ang tawag sa atin tanga sila iniwan tayo at puso natin hindi makamove on sa isa lang walang iba.</div>
+                        <div class="option">b. Mahal ko sila walang rejection sa online open relationship lahat safe walang sabit para pag bumalik ang lahat ng mga exes na close relationships na may sabit tanga sila hindi ko sila mahal.</div>
+                        <div class="option">b. Wala kang magagawa sa desisyon ng isang babae o higit pa ang pagsisisi laging nasa huli. Kapag open silang lahat. Ang mga kaibigan mo jowain mo sila open relationship online. Kasi kapag silang close ginawa tayong tanga mambabae tayo habambuhay para pagsisihin nya bandang huli yung mga kasalanan na ginawa nila sa atin noon.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td class="question-text" data-text="Kapag nangyari ang break up sa una at last relationship mo anong gagamitin mong rule yung close relationship ba na bagong taon bagong ex hirap makamove on kasi may iba na or 3 month rule 3 months palitan na sya agad para mabilis ang paghilom ng utak at puso mo. ~ red flag">
+                        Kapag nangyari ang break up sa una at last relationship mo anong gagamitin mong rule yung close relationship ba na bagong taon bagong ex hirap makamove on kasi may iba na or 3 month rule 3 months palitan na sya agad para mabilis ang paghilom ng utak at puso mo. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Hirap move on 365 days 1 year 365 na exes ko.</div>
+                        <div class="option">b. Harang sya 3 month rule para 90 days ay 90 na mga jowas ko up to 100 jowas agad iwan si ex focus sa kanila.</div>
+                        <div class="option">b. Isugal mo na puso mo online open relationship para kapag nakamove on ka 3 months makakahanap ka ng maraming jowas mahalin lang natin ang sakit nagsawa, napagod saka lang sya pwede palitan para kapag nagselos si ex hindi ko sya mahal marami nakong jowas.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td class="question-text" data-text="Pag kinausap mo yung mga ex crushes mong hindi na single kasi may third parties na sila ng dahil sa hindi open puro close relationship na sila lang wala ng iba. ~ red flag">
+                        Pag kinausap mo yung mga ex crushes mong hindi na single kasi may third parties na sila ng dahil sa hindi open puro close relationship na sila lang wala ng iba. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Hindi ako aalis pero hindi nila ako mahal baka sina third party mang-agaw sa ex natin.</div>
+                        <div class="option">b. Layuan, hanap bahala sila sa buhay nila.</div>
+                        <div class="option">b. Palitan ko na yung mga yan kung nakakasira ang friendship at relationship jowain sila lahat para wala ng sabit pa.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td class="question-text" data-text="Kung mahal mo sya kahit hindi sya nakamove on sayo hintayin mo ba 3 month rule or 1 year bago sila magbreak para mapunta si ex sayo. ~ red flag">
+                        Kung mahal mo sya kahit hindi sya nakamove on sayo hintayin mo ba 3 month rule or 1 year bago sila magbreak para mapunta si ex sayo. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Hirap nun sila na kung rebound at forever na sila ikaw tanga at dehado.</div>
+                        <div class="option">b. Hanap nalang ng mas better sa mga exes.</div>
+                        <div class="option">b. Kasi in short place hindi naman talaga naging kayo kaya move on at hanap na ng iba.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td class="question-text" data-text="Kapag nabisto ka ng first love mo na nag-away bati at may ka-i-love youhan ka sa mga kabit mo at ayaw nya na sayo kasi nanlamig sya. ~ red flag">
+                        Kapag nabisto ka ng first love mo na nag-away bati at may ka-i-love youhan ka sa mga kabit mo at ayaw nya na sayo kasi nanlamig sya. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Kung hindi sya nag cheat at hindi loyal cheat sya tanga ako may iba sya hindi ako nakamove on.</div>
+                        <div class="option">b. Cheat narin ako para pag-natauhan sya sa bisto at selos sya maghabol ako hindi ko na sya mahal.</div>
+                        <div class="option">b. Kung masaya ka sa mga bago iwan mo na si ex na umaayaw kapag hindi tayo mahal unfair sa bago hiwalayan ko na si ex.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td class="question-text" data-text="Kapag sinabi nina third party nagselos sya mamili ka sa dalawa si ex pa ba or ako. ~ red flag">
+                        Kapag sinabi nina third party nagselos sya mamili ka sa dalawa si ex pa ba or ako. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Kapag si ex at si bago pa gusto ko sya makikipagbreak ako hindi tanga ako sila nakipagbreak e.</div>
+                        <div class="option">b. Kung hindi ko na mamahalin yung ex at bago ko gamit utak damihin ko mga kabit ko.</div>
+                        <div class="option">b. Damihin ko na mga jowa ko kasi lahat ng mga sagot ko oo para walang pagsisisi sa huli.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td class="question-text" data-text="Kapag maraming nagkakagusto sayo kahit open or close relationship ano pipiliin mo. ~ red flag">
+                        Kapag maraming nagkakagusto sayo kahit open or close relationship ano pipiliin mo. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Close relationship pero dahil sa selos gagawin akong tanga ng mga adultery.</div>
+                        <div class="option">b. Open relationship para fair sa lahat hindi sila magloloko maraming concubinage.</div>
+                        <div class="option">b. Lahat may consent para safe kasi kapag si ex vs bago damay-damay lahat focus sa marami wag isa para healthy hindi na toxic.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td class="question-text" data-text="Kapag may mahal syang iba kasi selosa sya open pa or close. ~ red flag">
+                        Kapag may mahal syang iba kasi selosa sya open pa or close. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Kung hindi ko sya ilelet go dadami tanga namin ni adultery kasi 1 is to 1 close relationship hindi move on.</div>
+                        <div class="option">b. Move on nalang dadamihin ko mga kabit kong concubinage para kapag si ex nagselos sya tanga hindi si kabit.</div>
+                        <div class="option">b. Ang magselos sa isa tanga ang hindi magselos kasi mahal ko sila. Lahat sila akin walang dedma.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td class="question-text" data-text="Kung ayaw nina ex na mangalahati at mangabit ako sa isla at hindi sya pumayag ano sagot. ~ red flag">
+                        Kung ayaw nina ex na mangalahati at mangabit ako sa isla at hindi sya pumayag ano sagot. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Hindi irereject dapat may iba nayan kahit gusto nya i-break pero ayaw ko yun tanga.</div>
+                        <div class="option">b. Irereject ko yan ako makikipagbreak kung ayaw nya ako at mangabit sa isla.</div>
+                        <div class="option">b. Pag hindi sya pumayag sa kasunduan ko papakawalan ko na sya kapag sira utak nya hanap nalang ako ng matinong mga babae na mangabit silang lahat sakin ang hindi mangalahati tanga pero kapag si ex hindi nakamove on gawin syang tanga hindi ko sya mahal kasi mahal ko sila walang sabit safe.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td class="question-text" data-text="Kung gusto mong i-risk at i-save yung friendship naming lahat mamili ka more than friends or hanggang kabit ka nalang. ~ red flag">
+                        Kung gusto mong i-risk at i-save yung friendship naming lahat mamili ka more than friends or hanggang kabit ka nalang. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Wag kang magpapahuli ginawa tayong tanga.</div>
+                        <div class="option">b. Damihin na mga kabit basta single lahat akin walang away, walang selos, walang sabit.</div>
+                        <div class="option">b. Kasi ang polygamy more than friends pero kapag lampas adultery na ang sugat friendship over tanga si adultery safe si concubinage.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td class="question-text" data-text="Kung iiwan at hihiwalayan mo mga exes mo kasi ayaw nila sa polygamy gagawin mo yan. ~ red flag">
+                        Kung iiwan at hihiwalayan mo mga exes mo kasi ayaw nila sa polygamy gagawin mo yan. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Kung hindi ko sila hihiwalayan uulitin lang nila yung break hanggang sa hindi makamove on gawin nila tayong tanga ng paulit-ulit.</div>
+                        <div class="option">b. Kung hihiwalayan ko sila gamit utak wala nakong pake kung may iba na si adultery pero si polygamy walang sabit panalo.</div>
+                        <div class="option">b. Open relationship para kapag ninakawan tayo ni adultery sa isla gamit utak mahal ko sila puso gawin tanga si monogamy. Polygamy era na kami.</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td class="question-text" data-text="Kapag lahat ng social media close relationship ayaw mo na makipagkaibigan sa mga taken na. ~ red flag">
+                        Kapag lahat ng social media close relationship ayaw mo na makipagkaibigan sa mga taken na. <span class="red-flag">~ red flag</span>
+                    </td>
+                    <td class="options">
+                        <div class="option">a. Kung hindi ako aalis bisto inagaw ako ni ex.</div>
+                        <div class="option">b. Kung may third party nayan alis para walang bisto.</div>
+                        <div class="option">b. Para kapag may bago nako focus nako sa polygamy dating app kaysa sa close na ninakawan ni adultery.</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="image-container">
+            <img src="https://picsum.photos/seed/heartbreak2026/1200/200.jpg" alt="Heartbreak 2026">
+        </div>
+        
+        <footer class="footer">
+            <p>© 2026 Math Problems of Love Part 2 - Lahat ng karapatan ay nakalaan</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        let currentVoice = null;
+        let speechSynthesis = window.speechSynthesis;
+        let isSpeaking = false;
+        const voiceIndicator = document.getElementById('voiceIndicator');
+        
+        // Get available voices
+        function getVoices() {
+            return speechSynthesis.getVoices();
+        }
+        
+        // Wait for voices to be loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = getVoices;
+        }
+        
+        // Find male and female Tagalog voices
+        function findTagalogVoices() {
+            const voices = getVoices();
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Try to find Tagalog voices first
+            for (let i = 0; i < voices.length; i++) {
+                const voice = voices[i];
+                if (voice.lang.includes('tl') || voice.lang.includes('fil')) {
+                    if (voice.name.includes('Male') || !femaleVoice) {
+                        maleVoice = voice;
+                    } else {
+                        femaleVoice = voice;
+                    }
+                }
+            }
+            
+            // If no Tagalog voices found, use English voices as fallback
+            if (!maleVoice || !femaleVoice) {
+                for (let i = 0; i < voices.length; i++) {
+                    const voice = voices[i];
+                    if (voice.lang.includes('en')) {
+                        if (!maleVoice && (voice.name.includes('Male') || voice.name.includes('David'))) {
+                            maleVoice = voice;
+                        } else if (!femaleVoice && (voice.name.includes('Female') || voice.name.includes('Karen') || voice.name.includes('Siri'))) {
+                            femaleVoice = voice;
+                        }
+                    }
+                }
+            }
+            
+            return { maleVoice, femaleVoice };
+        }
+        
+        // Speak text with selected voice
+        function speakText(text, voice) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = voice;
+            utterance.pitch = 1;
+            utterance.rate = 0.9; // Slightly slower for Tagalog
+            utterance.volume = 1;
+            
+            utterance.onstart = function() {
+                isSpeaking = true;
+                voiceIndicator.classList.add('active');
+            };
+            
+            utterance.onend = function() {
+                isSpeaking = false;
+                voiceIndicator.classList.remove('active');
+            };
+            
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Add click event to question texts
+        document.querySelectorAll('.question-text').forEach(element => {
+            element.addEventListener('click', function() {
+                if (currentVoice && !isSpeaking) {
+                    const text = this.getAttribute('data-text');
+                    speakText(text, currentVoice);
+                    
+                    // Add glow effect
+                    this.classList.add('glow');
+                    setTimeout(() => {
+                        this.classList.remove('glow');
+                    }, 2000);
+                }
+            });
+        });
+        
+        // Add click event to options
+        document.querySelectorAll('.option').forEach(element => {
+            element.addEventListener('click', function() {
+                if (currentVoice && !isSpeaking) {
+                    const text = this.textContent;
+                    speakText(text, currentVoice);
+                    
+                    // Add glow effect
+                    this.classList.add('glow');
+                    setTimeout(() => {
+                        this.classList.remove('glow');
+                    }, 2000);
+                }
+            });
+        });
+        
+        // Button event listeners
+        document.getElementById('maleVoiceBtn').addEventListener('click', function() {
+            const { maleVoice } = findTagalogVoices();
+            if (maleVoice) {
+                currentVoice = maleVoice;
+                speakText("Lalaki boses na ngayon.", currentVoice);
+            } else {
+                alert("Hindi makahanap ng lalaki boses. Subukan ulit.");
+            }
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', function() {
+            const { femaleVoice } = findTagalogVoices();
+            if (femaleVoice) {
+                currentVoice = femaleVoice;
+                speakText("Babae boses na ngayon.", currentVoice);
+            } else {
+                alert("Hindi makahanap ng babae boses. Subukan ulit.");
+            }
+        });
+        
+        document.getElementById('stopVoiceBtn').addEventListener('click', function() {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+                isSpeaking = false;
+                voiceIndicator.classList.remove('active');
+            }
+        });
+        
+        // Add hover effect to images
+        document.querySelectorAll('.image-container img').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.filter = 'hue-rotate(90deg) saturate(150%)';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.filter = 'hue-rotate(0deg) saturate(100%)';
+            });
+        });
+        
+        // Initialize with female voice
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const { femaleVoice } = findTagalogVoices();
+                if (femaleVoice) {
+                    currentVoice = femaleVoice;
+                    speakText("Maligayang pagdating sa Math Problems of Love Part 2. I-click ang mga tanong o mga sagot upang marinig sila.", currentVoice);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
